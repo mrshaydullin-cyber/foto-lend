@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ФОТО ЛЭНД - Презентация</title>
+    <title>ФОТО ЛЭНД — Презентация</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Baloo+2:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -15,8 +15,8 @@
         }
 
         body {
-            font-family: 'Baloo 2', cursive;
-            background: linear-gradient(135deg, #0a1933 0%, #1a2f5a 50%, #0a1933 100%);
+            font-family: 'Lato', sans-serif;
+            background: #0a1933;
             color: #ffffff;
             overflow: hidden;
         }
@@ -29,23 +29,21 @@
             height: 100%;
             pointer-events: none;
             z-index: 0;
-            background: transparent url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><circle cx="10" cy="10" r="1" fill="rgba(255,215,0,0.3)"/><circle cx="50" cy="30" r="1" fill="rgba(255,215,0,0.4)"/><circle cx="80" cy="60" r="1" fill="rgba(255,215,0,0.2)"/><circle cx="30" cy="80" r="1" fill="rgba(255,215,0,0.5)"/></svg>') repeat;
-            animation: sparkle 60s linear infinite;
-        }
-
-        @keyframes sparkle {
-            from { transform: translateY(0); }
-            to { transform: translateY(-100px); }
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #D4AF37, transparent),
+                radial-gradient(2px 2px at 60px 70px, #E5C158, transparent),
+                radial-gradient(1px 1px at 50px 50px, #fff, transparent),
+                radial-gradient(1px 1px at 130px 80px, #D4AF37, transparent),
+                radial-gradient(2px 2px at 90px 10px, #fff, transparent);
+            background-size: 200px 200px;
+            background-repeat: repeat;
+            opacity: 0.3;
         }
 
         .slide {
             width: 100vw;
             height: 100vh;
             display: none;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 60px;
             position: relative;
             z-index: 1;
         }
@@ -56,481 +54,539 @@
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: scale(0.95); }
-            to { opacity: 1; transform: scale(1); }
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
 
         .slide-content {
-            max-width: 1200px;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 80px;
+        }
+
+        /* Slide 1 - Title */
+        .slide-title .gate-arch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 300px;
+            border: 3px solid #D4AF37;
+            border-top: none;
+            border-radius: 0 0 50% 50%;
+            opacity: 0.3;
+        }
+
+        .slide-logo {
+            font-family: 'Cinzel', serif;
+            font-size: 80px;
+            font-weight: 900;
+            color: #D4AF37;
+            letter-spacing: 4px;
+            text-shadow: 0 0 40px rgba(212, 175, 55, 0.6);
+            margin-bottom: 20px;
+        }
+
+        .slide-subtitle {
+            font-size: 24px;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            opacity: 0.8;
+            margin-bottom: 60px;
+        }
+
+        .slide-tagline {
+            font-family: 'Cinzel', serif;
+            font-size: 36px;
+            font-weight: 600;
             text-align: center;
+            line-height: 1.4;
+            max-width: 900px;
         }
 
-        h1 {
-            font-family: 'Chewy', cursive;
-            font-size: 5em;
-            background: linear-gradient(135deg, #FFD700 0%, #FFA500 50%, #FFD700 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 20px;
-            text-shadow: 0 0 40px rgba(255, 215, 0, 0.6);
-            animation: glow 2s ease-in-out infinite alternate;
-        }
-
-        @keyframes glow {
-            from { filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.5)); }
-            to { filter: drop-shadow(0 0 40px rgba(255, 215, 0, 0.9)); }
-        }
-
-        h2 {
-            font-family: 'Chewy', cursive;
-            font-size: 3.5em;
-            color: #FFD700;
-            margin-bottom: 30px;
-            text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
-        }
-
-        h3 {
-            font-family: 'Chewy', cursive;
-            font-size: 2.5em;
-            color: #FFD700;
-            margin: 30px 0 20px 0;
-        }
-
-        p {
-            font-size: 1.8em;
-            line-height: 1.8;
-            margin-bottom: 20px;
-        }
-
-        .subtitle {
-            font-size: 2em;
-            color: #FFD700;
-            font-style: italic;
-            margin-top: -10px;
+        /* Section headers */
+        .section-eyebrow {
+            display: inline-block;
+            padding: 10px 30px;
+            background: rgba(212, 175, 55, 0.15);
+            border: 1px solid #D4AF37;
+            border-radius: 100px;
+            color: #D4AF37;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
             margin-bottom: 40px;
         }
 
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 64px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 60px;
+            text-align: center;
+        }
+
+        .section-title .gold {
+            color: #D4AF37;
+        }
+
+        /* Stats */
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 50px;
-            margin: 50px 0;
+            gap: 60px;
+            width: 100%;
+            max-width: 1200px;
         }
 
         .stat-box {
-            background: rgba(26, 47, 90, 0.5);
-            padding: 40px;
-            border-radius: 20px;
-            border: 3px solid #FFD700;
-            transition: all 0.3s ease;
-        }
-
-        .stat-box:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 50px rgba(255, 215, 0, 0.4);
+            text-align: center;
+            padding: 50px 40px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 8px;
         }
 
         .stat-number {
-            font-family: 'Chewy', cursive;
-            font-size: 4.5em;
-            color: #FFD700;
-            display: block;
-            margin-bottom: 10px;
-        }
-
-        .stat-label {
-            font-size: 1.5em;
-            color: #ffffff;
-        }
-
-        .services-list {
-            text-align: left;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .service-category {
-            background: rgba(26, 47, 90, 0.5);
-            padding: 30px;
-            border-radius: 15px;
-            border: 2px solid rgba(255, 215, 0, 0.5);
-            margin-bottom: 30px;
-        }
-
-        .service-category h3 {
-            margin-top: 0;
+            font-family: 'Cinzel', serif;
+            font-size: 72px;
+            font-weight: 700;
+            color: #D4AF37;
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.6);
             margin-bottom: 20px;
         }
 
-        ul {
+        .stat-label {
+            font-size: 18px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.8;
+        }
+
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            width: 100%;
+            max-width: 1400px;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 50px 40px;
+            border-radius: 8px;
+        }
+
+        .service-num {
+            font-family: 'Cinzel', serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: #D4AF37;
+            margin-bottom: 30px;
+        }
+
+        .service-card h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .service-card p {
+            font-size: 16px;
+            line-height: 1.6;
+            opacity: 0.8;
+            margin-bottom: 30px;
+        }
+
+        .service-price {
+            font-family: 'Cinzel', serif;
+            font-size: 48px;
+            font-weight: 700;
+            color: #D4AF37;
+            margin-bottom: 30px;
+        }
+
+        .service-price span {
+            font-size: 18px;
+            opacity: 0.6;
+        }
+
+        .service-features {
             list-style: none;
             padding: 0;
         }
 
-        li {
-            font-size: 1.5em;
-            padding: 15px 0;
-            padding-left: 40px;
+        .service-features li {
+            padding: 12px 0;
+            padding-left: 32px;
             position: relative;
+            font-size: 15px;
+            opacity: 0.9;
         }
 
-        li::before {
-            content: '✨';
+        .service-features li::before {
+            content: '★';
             position: absolute;
             left: 0;
-            font-size: 1.2em;
+            color: #D4AF37;
+            font-size: 18px;
         }
 
-        .price-boxes {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 50px;
-            margin-top: 50px;
-        }
-
-        .price-box {
-            background: rgba(10, 25, 51, 0.8);
-            padding: 50px;
-            border-radius: 25px;
-            border: 4px solid #FFD700;
-        }
-
-        .price-title {
-            font-family: 'Chewy', cursive;
-            font-size: 2.5em;
-            color: #FFD700;
-            margin-bottom: 30px;
-        }
-
-        .price-amount {
-            font-family: 'Chewy', cursive;
-            font-size: 5em;
-            color: #FFD700;
-            text-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
-        }
-
-        .price-unit {
-            font-size: 1.5em;
-            color: #ffffff;
-            margin-bottom: 30px;
-        }
-
-        .includes {
-            text-align: left;
-            margin-top: 30px;
-        }
-
-        .includes li {
-            font-size: 1.3em;
-        }
-
-        .portfolio-grid {
+        /* Gallery */
+        .gallery-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 30px;
-            margin-top: 50px;
+            width: 100%;
+            max-width: 1400px;
         }
 
-        .portfolio-item {
+        .gallery-item {
             aspect-ratio: 4/3;
-            background: linear-gradient(135deg, rgba(26, 47, 90, 0.9) 0%, rgba(10, 25, 51, 0.9) 100%);
-            border: 3px solid #FFD700;
-            border-radius: 15px;
+            border: 2px solid rgba(212, 175, 55, 0.5);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* About */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 80px;
+            width: 100%;
+            max-width: 1400px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 56px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 40px;
+        }
+
+        .about-text p {
+            font-size: 20px;
+            line-height: 1.8;
+            opacity: 0.9;
+            margin-bottom: 24px;
+        }
+
+        .about-metrics {
             display: flex;
             flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.3s ease;
+            gap: 30px;
         }
 
-        .portfolio-item:hover {
-            transform: scale(1.05);
-            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.4);
+        .metric-box {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 40px;
+            border-radius: 8px;
         }
 
-        .portfolio-icon {
-            font-size: 4em;
-            margin-bottom: 15px;
+        .metric-num {
+            font-family: 'Cinzel', serif;
+            font-size: 64px;
+            font-weight: 700;
+            color: #D4AF37;
+            margin-bottom: 12px;
         }
 
-        .portfolio-label {
-            font-size: 1.3em;
-            color: #FFD700;
-            font-weight: 600;
+        .metric-text {
+            font-size: 18px;
+            line-height: 1.5;
+            opacity: 0.9;
         }
 
+        /* Contact */
         .contact-info {
-            background: rgba(26, 47, 90, 0.6);
-            padding: 50px;
-            border-radius: 25px;
-            border: 3px solid #FFD700;
-            margin-top: 50px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 60px;
+            width: 100%;
+            max-width: 1200px;
+            margin-top: 60px;
         }
 
         .contact-item {
-            font-size: 2em;
-            margin: 25px 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 20px;
+            text-align: center;
+            padding: 50px 40px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 8px;
         }
 
         .contact-icon {
-            font-size: 1.5em;
+            font-size: 48px;
+            margin-bottom: 24px;
         }
 
-        .contact-link {
-            color: #FFD700;
-            text-decoration: none;
+        .contact-label {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.6;
+            margin-bottom: 12px;
+        }
+
+        .contact-value {
+            font-family: 'Cinzel', serif;
+            font-size: 24px;
             font-weight: 700;
-            transition: all 0.3s ease;
+            color: #D4AF37;
         }
 
-        .contact-link:hover {
-            text-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
-            transform: scale(1.05);
-        }
-
+        /* Navigation */
         .navigation {
             position: fixed;
-            bottom: 30px;
+            bottom: 40px;
             left: 50%;
             transform: translateX(-50%);
             z-index: 100;
             display: flex;
-            gap: 15px;
+            gap: 20px;
             align-items: center;
         }
 
-        .nav-button {
-            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
-            color: #0a1933;
-            border: none;
-            padding: 15px 30px;
-            font-size: 1.2em;
+        .nav-btn {
+            background: rgba(212, 175, 55, 0.2);
+            border: 1px solid #D4AF37;
+            color: #D4AF37;
+            padding: 15px 35px;
+            font-size: 16px;
             font-weight: 700;
-            border-radius: 50px;
+            border-radius: 4px;
             cursor: pointer;
             transition: all 0.3s ease;
-            font-family: 'Baloo 2', cursive;
+            font-family: 'Lato', sans-serif;
         }
 
-        .nav-button:hover {
-            transform: scale(1.1);
-            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.5);
+        .nav-btn:hover {
+            background: #D4AF37;
+            color: #0a1933;
         }
 
         .slide-counter {
-            color: #FFD700;
-            font-size: 1.3em;
-            font-weight: 600;
-            padding: 10px 20px;
-            background: rgba(10, 25, 51, 0.8);
-            border-radius: 25px;
-            border: 2px solid #FFD700;
-        }
-
-        .highlight {
-            color: #FFD700;
+            padding: 15px 30px;
+            background: rgba(10, 25, 51, 0.9);
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            border-radius: 4px;
+            font-family: 'Cinzel', serif;
+            font-size: 18px;
             font-weight: 700;
-        }
-
-        .emphasis {
-            font-size: 2.2em;
-            color: #FFD700;
-            font-weight: 700;
-            margin: 30px 0;
+            color: #D4AF37;
         }
     </style>
 </head>
 <body>
     <div class="stars"></div>
 
-    <!-- Слайд 1: Титульный -->
-    <div class="slide active">
+    <!-- Slide 1: Title -->
+    <div class="slide slide-title active">
+        <div class="gate-arch"></div>
         <div class="slide-content">
-            <h1>ФОТО ЛЭНД</h1>
-            <p class="subtitle">Волшебство детских моментов</p>
-            <p style="font-size: 2.5em; margin-top: 50px;">Профессиональная фотосъёмка<br>для детских садов и школ</p>
+            <div class="slide-logo">ФОТО ЛЭНД</div>
+            <div class="slide-subtitle">Парк воспоминаний</div>
+            <div class="slide-tagline">Профессиональная фотостудия<br>для детских садов и школ</div>
         </div>
     </div>
 
-    <!-- Слайд 2: О компании -->
+    <!-- Slide 2: About -->
     <div class="slide">
         <div class="slide-content">
-            <h2>Кто мы?</h2>
-            <p><span class="highlight">ФОТО ЛЭНД</span> — место, где детские мечты<br>превращаются в яркие фотографии!</p>
+            <span class="section-eyebrow">О парке</span>
+            <h2 class="section-title">Создаём <span class="gold">волшебство</span><br>с 2014 года</h2>
             <div class="stats-grid">
                 <div class="stat-box">
-                    <span class="stat-number">10+</span>
-                    <span class="stat-label">лет опыта<br>работы с детьми</span>
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label">лет<br>опыта</div>
                 </div>
                 <div class="stat-box">
-                    <span class="stat-number">15</span>
-                    <span class="stat-label">школ<br>Москвы и МО</span>
+                    <div class="stat-number">45+</div>
+                    <div class="stat-label">партнёров</div>
                 </div>
                 <div class="stat-box">
-                    <span class="stat-number">30+</span>
-                    <span class="stat-label">детских садов<br>на постоянной основе</span>
+                    <div class="stat-number">1000+</div>
+                    <div class="stat-label">счастливых<br>историй</div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Слайд 3: Наши услуги для детских садов -->
+    <!-- Slide 3: Services -->
     <div class="slide">
         <div class="slide-content">
-            <h2>Услуги для детского сада</h2>
-            <div class="services-list">
-                <div class="service-category">
-                    <h3>🎓 Выпускные альбомы</h3>
-                    <p>Создаём волшебные выпускные альбомы, которые сохранят память о беззаботном детстве</p>
+            <span class="section-eyebrow">Наши миры</span>
+            <h2 class="section-title">Что мы <span class="gold">создаём</span></h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-num">01</div>
+                    <h3>Выпускные альбомы</h3>
+                    <p>Индивидуальный дизайн для детских садов и всех классов школы</p>
+                    <div class="service-price"><span>от</span> 6 500 ₽</div>
                 </div>
-                <div class="service-category">
-                    <h3>🎭 Сюжетные фотосессии</h3>
-                    <p>Тематические фото к праздникам: Новый год, выпускной, День защиты детей и другие события</p>
+                <div class="service-card">
+                    <div class="service-num">02</div>
+                    <h3>Сюжетные фотосессии</h3>
+                    <p>Тематические съёмки к праздникам и важным событиям</p>
+                    <div class="service-price"><span>от</span> 1 500 ₽</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-num">03</div>
+                    <h3>Годовое сотрудничество</h3>
+                    <p>Работаем со школами и садами весь учебный год</p>
+                    <div class="service-price">По запросу</div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Слайд 4: Наши услуги для школ -->
+    <!-- Slide 4: What's Included -->
     <div class="slide">
         <div class="slide-content">
-            <h2>Услуги для школы</h2>
-            <div class="services-list">
-                <ul>
-                    <li>Сюжетные фото к праздникам (1 сентября, 9 мая, Новый год)</li>
-                    <li>Выпускной альбом 4 класс</li>
-                    <li>Выпускной фотоальбом для школы 1-4 класс</li>
-                    <li>Выпускной фотоальбом для школы 9 класс</li>
-                    <li>Выпускной фотоальбом для школы 11 класс</li>
-                </ul>
+            <span class="section-eyebrow">В стоимость включено</span>
+            <h2 class="section-title">Полный комплекс <span class="gold">услуг</span></h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Съёмка</h3>
+                    <ul class="service-features">
+                        <li>Профессиональное оборудование</li>
+                        <li>Опытный фотограф</li>
+                        <li>Индивидуальный подход</li>
+                        <li>Работа с детьми</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <h3>Обработка</h3>
+                    <ul class="service-features">
+                        <li>Цветокоррекция</li>
+                        <li>Ретушь каждого кадра</li>
+                        <li>Креативная обработка с ИИ</li>
+                        <li>Уникальный стиль</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <h3>Результат</h3>
+                    <ul class="service-features">
+                        <li>Печать премиум-качества</li>
+                        <li>Файлы высокого разрешения</li>
+                        <li>Электронные версии</li>
+                        <li>Быстрая доставка</li>
+                    </ul>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- Слайд 5: Что входит в стоимость -->
+    <!-- Slide 5: Gallery -->
     <div class="slide">
         <div class="slide-content">
-            <h2>Что входит в стоимость?</h2>
-            <div class="services-list">
-                <ul style="max-width: 800px; margin: 0 auto;">
-                    <li>✨ Профессиональная обработка каждого фото</li>
-                    <li>✨ Печать высокого качества</li>
-                    <li>✨ Фото в электронном виде</li>
-                    <li>✨ Креативная обработка с помощью ИИ (в зависимости от сюжета)</li>
-                    <li>✨ Индивидуальный подход к каждому ребёнку</li>
-                </ul>
+            <span class="section-eyebrow">Галерея</span>
+            <h2 class="section-title">Наши <span class="gold">работы</span></h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="images/5.jpg.webp" alt="Работа 1">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/2.jpg.webp" alt="Работа 2">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/6.jpg.webp" alt="Работа 3">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/17.jpg.webp" alt="Работа 4">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/5.jpg (1).webp" alt="Работа 5">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/children-playing-grass.jpg" alt="Работа 6">
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- Слайд 6: Цены -->
+    <!-- Slide 6: Experience -->
     <div class="slide">
         <div class="slide-content">
-            <h2>Наши цены</h2>
-            <div class="price-boxes">
-                <div class="price-box">
-                    <div class="price-title">Выпускные альбомы</div>
-                    <div class="price-amount">от 6 500 ₽</div>
-                    <div class="price-unit">за штуку</div>
-                    <div class="includes">
-                        <ul>
-                            <li>Съёмка</li>
-                            <li>Обработка</li>
-                            <li>Печать</li>
-                            <li>Электронная версия</li>
-                            <li>ИИ обработка</li>
-                        </ul>
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Парк, которому<br>доверяют</h2>
+                    <p>ФОТО ЛЭНД — это профессиональная студия детской фотографии с опытом работы более 10 лет.</p>
+                    <p>Мы сотрудничаем на постоянной основе с 15 школами и более чем 30 детскими садами Москвы и Московской области.</p>
+                </div>
+                <div class="about-metrics">
+                    <div class="metric-box">
+                        <div class="metric-num">15</div>
+                        <div class="metric-text">школ — наши постоянные партнёры</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-num">30+</div>
+                        <div class="metric-text">детских садов доверяют нам</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-num">100%</div>
+                        <div class="metric-text">гарантия качества</div>
                     </div>
                 </div>
-                <div class="price-box">
-                    <div class="price-title">Сюжетные фото</div>
-                    <div class="price-amount">от 1 500 ₽</div>
-                    <div class="price-unit">за штуку</div>
-                    <div class="includes">
-                        <ul>
-                            <li>Тематическая съёмка</li>
-                            <li>Обработка</li>
-                            <li>Печать</li>
-                            <li>Электронный файл</li>
-                            <li>Креативный подход</li>
-                        </ul>
-                    </div>
-                </div>
             </div>
         </div>
     </div>
 
-    <!-- Слайд 7: Портфолио -->
+    <!-- Slide 7: Contact -->
     <div class="slide">
         <div class="slide-content">
-            <h2>Наши работы</h2>
-            <p>Примеры волшебных фотосессий</p>
-            <div class="portfolio-grid">
-                <div class="portfolio-item">
-                    <span class="portfolio-icon">🎈</span>
-                    <span class="portfolio-label">Выпускной в саду</span>
-                </div>
-                <div class="portfolio-item">
-                    <span class="portfolio-icon">🎄</span>
-                    <span class="portfolio-label">Новый год</span>
-                </div>
-                <div class="portfolio-item">
-                    <span class="portfolio-icon">📖</span>
-                    <span class="portfolio-label">Альбом 4 класс</span>
-                </div>
-                <div class="portfolio-item">
-                    <span class="portfolio-icon">🎓</span>
-                    <span class="portfolio-label">Выпускной 11 класс</span>
-                </div>
-                <div class="portfolio-item">
-                    <span class="portfolio-icon">🌟</span>
-                    <span class="portfolio-label">1 сентября</span>
-                </div>
-                <div class="portfolio-item">
-                    <span class="portfolio-icon">🎭</span>
-                    <span class="portfolio-label">Сюжетные фото</span>
-                </div>
-            </div>
-            <p style="margin-top: 40px; font-size: 1.3em; color: #FFD700;">Здесь будут ваши фотографии работ</p>
-        </div>
-    </div>
-
-    <!-- Слайд 8: Контакты -->
-    <div class="slide">
-        <div class="slide-content">
-            <h2>Свяжитесь с нами!</h2>
-            <p class="emphasis">Готовы создать волшебство?</p>
+            <span class="section-eyebrow">Контакты</span>
+            <h2 class="section-title">Начните своё <span class="gold">путешествие</span></h2>
             <div class="contact-info">
                 <div class="contact-item">
-                    <span class="contact-icon">📱</span>
-                    <a href="tel:+79691233300" class="contact-link">+7 969 123-33-00</a>
+                    <div class="contact-icon">📱</div>
+                    <div class="contact-label">Телефон</div>
+                    <div class="contact-value">+7 969 123-33-00</div>
                 </div>
                 <div class="contact-item">
-                    <span class="contact-icon">🌐</span>
-                    <a href="https://fotolend.ru" class="contact-link">fotolend.ru</a>
+                    <div class="contact-icon">🌐</div>
+                    <div class="contact-label">Сайт</div>
+                    <div class="contact-value">fotolend.ru</div>
                 </div>
                 <div class="contact-item">
-                    <span class="contact-icon">📍</span>
-                    <span style="color: #ffffff;">Москва и Московская область</span>
+                    <div class="contact-icon">📍</div>
+                    <div class="contact-label">География</div>
+                    <div class="contact-value">Москва и МО</div>
                 </div>
             </div>
-            <p style="margin-top: 50px; font-size: 2em; color: #FFD700; font-style: italic;">
-                ✨ Создаём волшебные воспоминания с 2014 года ✨
-            </p>
         </div>
     </div>
 
     <div class="navigation">
-        <button class="nav-button" onclick="prevSlide()">◀ Назад</button>
+        <button class="nav-btn" onclick="prevSlide()">← Назад</button>
         <div class="slide-counter">
-            <span id="current-slide">1</span> / <span id="total-slides">8</span>
+            <span id="current">1</span> / <span id="total">7</span>
         </div>
-        <button class="nav-button" onclick="nextSlide()">Вперёд ▶</button>
+        <button class="nav-btn" onclick="nextSlide()">Вперёд →</button>
     </div>
 
     <script>
@@ -538,12 +594,12 @@
         const slides = document.querySelectorAll('.slide');
         const totalSlides = slides.length;
         
-        document.getElementById('total-slides').textContent = totalSlides;
+        document.getElementById('total').textContent = totalSlides;
 
         function showSlide(index) {
             slides.forEach(slide => slide.classList.remove('active'));
             slides[index].classList.add('active');
-            document.getElementById('current-slide').textContent = index + 1;
+            document.getElementById('current').textContent = index + 1;
         }
 
         function nextSlide() {
@@ -556,7 +612,6 @@
             showSlide(currentSlide);
         }
 
-        // Навигация клавишами
         document.addEventListener('keydown', (e) => {
             if (e.key === 'ArrowRight' || e.key === ' ') {
                 nextSlide();
