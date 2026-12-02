@@ -3,24 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ФОТО ЛЭНД — Профессиональная детская фотостудия</title>
+    <title>ФОТО ЛЭНД — Парк детских воспоминаний</title>
     <meta name="description" content="Выпускные альбомы и сюжетные фотосессии для школ и детских садов. 10+ лет опыта. Москва и МО.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Unbounded:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <div class="stars"></div>
+    
     <nav class="nav">
-        <div class="nav-container">
-            <a href="/" class="nav-logo">ФЛ</a>
-            <div class="nav-links">
-                <a href="#services">Услуги</a>
-                <a href="#portfolio">Работы</a>
-                <a href="#about">О нас</a>
-                <a href="tel:+79691233300" class="nav-cta">+7 969 123-33-00</a>
+        <div class="nav-wrap">
+            <a href="/" class="logo">
+                <span class="logo-text">ФОТО ЛЭНД</span>
+                <span class="logo-subtitle">Парк воспоминаний</span>
+            </a>
+            <div class="nav-menu">
+                <a href="#worlds">Наши миры</a>
+                <a href="#gallery">Галерея</a>
+                <a href="#experience">О парке</a>
+                <a href="tel:+79691233300" class="nav-phone">+7 969 123-33-00</a>
             </div>
-            <button class="nav-toggle" aria-label="Меню">
+            <button class="mobile-toggle">
+                <span></span>
                 <span></span>
                 <span></span>
             </button>
@@ -28,258 +34,275 @@
     </nav>
 
     <section class="hero">
-        <div class="hero-container">
-            <div class="hero-badge">С 2014 года</div>
-            <h1 class="hero-title">
-                <span class="hero-title-line">Создаём</span>
-                <span class="hero-title-line hero-title-accent">воспоминания</span>
-                <span class="hero-title-line">на всю жизнь</span>
-            </h1>
-            <div class="hero-info">
-                <div class="hero-stats">
-                    <div class="hero-stat">
-                        <span class="hero-stat-num">10+</span>
-                        <span class="hero-stat-label">лет опыта</span>
-                    </div>
-                    <div class="hero-stat">
-                        <span class="hero-stat-num">45+</span>
-                        <span class="hero-stat-label">учреждений</span>
-                    </div>
-                    <div class="hero-stat">
-                        <span class="hero-stat-num">1000+</span>
-                        <span class="hero-stat-label">выпускников</span>
-                    </div>
-                </div>
-                <p class="hero-desc">Профессиональная фотостудия для детских садов и школ Москвы и МО</p>
-            </div>
+        <div class="hero-gate">
+            <div class="gate-arch"></div>
         </div>
-        <a href="#contacts" class="hero-scroll">
-            <span>Оставить заявку</span>
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                <path d="M12 5v14m0 0l7-7m-7 7l-7-7" stroke="currentColor" stroke-width="2"/>
-            </svg>
-        </a>
-    </section>
-
-    <section id="services" class="services">
-        <div class="services-header">
-            <span class="section-label">Услуги</span>
-            <h2 class="section-title">Что мы делаем</h2>
-        </div>
-
-        <div class="services-grid">
-            <div class="service-card service-card-1">
-                <div class="service-num">01</div>
-                <h3>Выпускные альбомы</h3>
-                <p>Индивидуальные выпускные альбомы для детских садов и всех классов школы — от начальной до выпускного</p>
-                <div class="service-price">
-                    <span>от</span>
-                    <strong>6 500 ₽</strong>
+        <div class="hero-content">
+            <div class="hero-badge">Открыт с 2014 года</div>
+            <h1 class="hero-title">Добро пожаловать<br>в мир, где<br><span class="highlight">воспоминания оживают</span></h1>
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <div class="stat-num">10+</div>
+                    <div class="stat-label">лет<br>магии</div>
                 </div>
-                <ul class="service-includes">
-                    <li>Съёмка + обработка</li>
-                    <li>Печать альбома</li>
-                    <li>Файлы в высоком качестве</li>
-                    <li>ИИ-обработка по сюжету</li>
-                </ul>
-            </div>
-
-            <div class="service-card service-card-2">
-                <div class="service-num">02</div>
-                <h3>Сюжетные фотосессии</h3>
-                <p>Тематические съёмки к праздникам: Новый год, 1 сентября, 9 мая и другие события</p>
-                <div class="service-price">
-                    <span>от</span>
-                    <strong>1 500 ₽</strong>
+                <div class="stat-card">
+                    <div class="stat-num">45+</div>
+                    <div class="stat-label">партнёров</div>
                 </div>
-                <ul class="service-includes">
-                    <li>Концептуальная съёмка</li>
-                    <li>Профессиональная обработка</li>
-                    <li>Печать фото</li>
-                    <li>Электронные версии</li>
-                </ul>
-            </div>
-
-            <div class="service-card service-card-3">
-                <div class="service-num">03</div>
-                <h3>Корпоративная съёмка</h3>
-                <p>Регулярное сотрудничество со школами и садами на весь учебный год</p>
-                <div class="service-price">
-                    <span>Индивидуально</span>
+                <div class="stat-card">
+                    <div class="stat-num">1000+</div>
+                    <div class="stat-label">счастливых<br>историй</div>
                 </div>
-                <ul class="service-includes">
-                    <li>Персональный фотограф</li>
-                    <li>Льготные цены</li>
-                    <li>Приоритет в расписании</li>
-                    <li>Гибкие условия оплаты</li>
-                </ul>
             </div>
+            <a href="#worlds" class="hero-btn">Начать путешествие</a>
         </div>
     </section>
 
-    <section id="portfolio" class="portfolio">
-        <div class="portfolio-header">
-            <span class="section-label">Портфолио</span>
-            <h2 class="section-title">Наши работы</h2>
+    <section id="worlds" class="worlds">
+        <div class="section-header">
+            <span class="section-eyebrow">Наши миры</span>
+            <h2 class="section-title">Каждый момент —<br>отдельная история</h2>
         </div>
 
-        <div class="portfolio-grid">
-            <div class="portfolio-item portfolio-large">
-                <div class="portfolio-overlay">
-                    <span class="portfolio-tag">Выпускной 11 класс</span>
+        <div class="worlds-grid">
+            <div class="world-card world-card-featured">
+                <div class="world-image">
+                    <img src="images/children-playing-grass.jpg" alt="Выпускные альбомы">
+                </div>
+                <div class="world-content">
+                    <span class="world-tag">Мир выпускников</span>
+                    <h3>Выпускные альбомы</h3>
+                    <p>Каждый выпускной — начало новой главы. Мы создаём альбомы, которые хранят эти важные моменты навсегда.</p>
+                    <div class="world-price">
+                        <span class="price-from">от</span>
+                        <span class="price-value">6 500 ₽</span>
+                    </div>
+                    <ul class="world-features">
+                        <li>Индивидуальный дизайн</li>
+                        <li>Профессиональная съёмка и обработка</li>
+                        <li>Печать премиум-качества</li>
+                        <li>Файлы в высоком разрешении</li>
+                    </ul>
                 </div>
             </div>
-            <div class="portfolio-item">
-                <div class="portfolio-overlay">
-                    <span class="portfolio-tag">Новый год</span>
+
+            <div class="world-card">
+                <div class="world-image">
+                    <img src="images/happy-children-smeared-with-paint-are-drawing_1263789-104.jpg" alt="Сюжетные фотосессии">
+                </div>
+                <div class="world-content">
+                    <span class="world-tag">Мир творчества</span>
+                    <h3>Сюжетные фотосессии</h3>
+                    <p>Новый год, 1 сентября, 9 мая — каждый праздник становится приключением в объективе.</p>
+                    <div class="world-price">
+                        <span class="price-from">от</span>
+                        <span class="price-value">1 500 ₽</span>
+                    </div>
+                    <ul class="world-features">
+                        <li>Тематическая концепция</li>
+                        <li>Креативная обработка с ИИ</li>
+                        <li>Печать фотографий</li>
+                        <li>Электронные версии</li>
+                    </ul>
                 </div>
             </div>
-            <div class="portfolio-item">
-                <div class="portfolio-overlay">
-                    <span class="portfolio-tag">1 сентября</span>
+
+            <div class="world-card">
+                <div class="world-image">
+                    <img src="images/young-friends-playing-home.jpg" alt="Корпоративное сотрудничество">
                 </div>
-            </div>
-            <div class="portfolio-item portfolio-wide">
-                <div class="portfolio-overlay">
-                    <span class="portfolio-tag">Выпускной в саду</span>
-                </div>
-            </div>
-            <div class="portfolio-item">
-                <div class="portfolio-overlay">
-                    <span class="portfolio-tag">Выпускной 4 класс</span>
-                </div>
-            </div>
-            <div class="portfolio-item">
-                <div class="portfolio-overlay">
-                    <span class="portfolio-tag">Сюжетная съёмка</span>
+                <div class="world-content">
+                    <span class="world-tag">Мир партнёрства</span>
+                    <h3>Годовое сотрудничество</h3>
+                    <p>Работаем со школами и садами на постоянной основе весь учебный год.</p>
+                    <div class="world-price">
+                        <span class="price-value">По запросу</span>
+                    </div>
+                    <ul class="world-features">
+                        <li>Персональный фотограф</li>
+                        <li>Специальные условия</li>
+                        <li>Приоритет в расписании</li>
+                        <li>Гибкая система оплаты</li>
+                    </ul>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="about" class="about">
-        <div class="about-container">
-            <div class="about-content">
-                <span class="section-label">О нас</span>
-                <h2 class="about-title">Более 10 лет<br>создаём моменты,<br>которые остаются</h2>
-                <div class="about-text">
-                    <p>ФОТО ЛЭНД — профессиональная студия детской фотографии. Мы работаем с 15 школами и более чем 30 детскими садами Москвы и Московской области.</p>
-                    <p>Наша команда — опытные фотографы, которые знают, как создать атмосферу, в которой каждый ребёнок чувствует себя комфортно и естественно.</p>
+    <section id="gallery" class="gallery">
+        <div class="section-header">
+            <span class="section-eyebrow">Галерея моментов</span>
+            <h2 class="section-title">Наши волшебные<br>истории</h2>
+        </div>
+
+        <div class="gallery-masonry">
+            <div class="gallery-item gallery-large">
+                <img src="images/5.jpg.webp" alt="Портфолио">
+                <div class="gallery-overlay">
+                    <span class="gallery-tag">Выпускной 11 класс</span>
                 </div>
             </div>
-            <div class="about-features">
-                <div class="about-feature">
-                    <div class="about-feature-num">15</div>
-                    <div class="about-feature-text">школ сотрудничают<br>с нами постоянно</div>
+            <div class="gallery-item">
+                <img src="images/2.jpg.webp" alt="Портфолио">
+                <div class="gallery-overlay">
+                    <span class="gallery-tag">Новогодняя сказка</span>
                 </div>
-                <div class="about-feature">
-                    <div class="about-feature-num">30+</div>
-                    <div class="about-feature-text">детских садов<br>в нашей базе</div>
+            </div>
+            <div class="gallery-item">
+                <img src="images/6.jpg.webp" alt="Портфолио">
+                <div class="gallery-overlay">
+                    <span class="gallery-tag">Первый звонок</span>
                 </div>
-                <div class="about-feature">
-                    <div class="about-feature-num">100%</div>
-                    <div class="about-feature-text">гарантия качества<br>каждого кадра</div>
+            </div>
+            <div class="gallery-item gallery-wide">
+                <img src="images/17.jpg.webp" alt="Портфолио">
+                <div class="gallery-overlay">
+                    <span class="gallery-tag">Выпускной в саду</span>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="images/5.jpg (1).webp" alt="Портфолио">
+                <div class="gallery-overlay">
+                    <span class="gallery-tag">День победы</span>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="images/pretty-child-having-brush-her-chic-curly-blond-hair-wearing-blue-shirt-white-t-shirt-she-raised-her-painted-crossed-hands-up-smiling-camera-gray-background.jpg" alt="Портфолио">
+                <div class="gallery-overlay">
+                    <span class="gallery-tag">Творческая студия</span>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="contacts" class="contacts">
-        <div class="contacts-container">
-            <div class="contacts-left">
-                <h2 class="contacts-title">Готовы начать?</h2>
-                <p class="contacts-subtitle">Оставьте заявку, и мы свяжемся с вами в течение дня</p>
-                
-                <div class="contacts-info">
-                    <a href="tel:+79691233300" class="contact-link">
-                        <span>Телефон</span>
-                        <strong>+7 969 123-33-00</strong>
-                    </a>
-                    <div class="contact-link">
-                        <span>Сайт</span>
-                        <strong>fotolend.ru</strong>
+    <section id="experience" class="experience">
+        <div class="experience-wrap">
+            <div class="experience-left">
+                <span class="section-eyebrow">О парке</span>
+                <h2 class="experience-title">10 лет создаём<br>волшебство<br>для детей</h2>
+                <div class="experience-text">
+                    <p>ФОТО ЛЭНД — это не просто фотостудия. Это парк воспоминаний, где каждая съёмка превращается в настоящее приключение.</p>
+                    <p>Мы сотрудничаем с 15 школами и более чем 30 детскими садами Москвы и Московской области, создавая моменты, которые остаются навсегда.</p>
+                </div>
+                <div class="experience-badges">
+                    <div class="badge-item">
+                        <div class="badge-icon">★</div>
+                        <div class="badge-text">Профессиональная<br>команда</div>
                     </div>
-                    <div class="contact-link">
-                        <span>Работаем</span>
-                        <strong>Москва и Московская область</strong>
+                    <div class="badge-item">
+                        <div class="badge-icon">★</div>
+                        <div class="badge-text">Индивидуальный<br>подход</div>
+                    </div>
+                    <div class="badge-item">
+                        <div class="badge-icon">★</div>
+                        <div class="badge-text">Гарантия<br>качества</div>
                     </div>
                 </div>
             </div>
+            <div class="experience-right">
+                <div class="experience-metric">
+                    <div class="metric-num">15</div>
+                    <div class="metric-label">школ — наши постоянные партнёры</div>
+                </div>
+                <div class="experience-metric">
+                    <div class="metric-num">30+</div>
+                    <div class="metric-label">детских садов доверяют нам</div>
+                </div>
+                <div class="experience-metric">
+                    <div class="metric-num">100%</div>
+                    <div class="metric-label">довольных клиентов возвращаются</div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-            <form class="contacts-form">
+    <section class="cta">
+        <div class="cta-content">
+            <h2 class="cta-title">Готовы создать<br>свою историю?</h2>
+            <p class="cta-text">Оставьте заявку, и мы свяжемся с вами в течение дня</p>
+            <form class="cta-form">
                 <input type="text" placeholder="Ваше имя" required>
                 <input type="tel" placeholder="Телефон" required>
                 <input type="email" placeholder="E-mail">
-                <textarea placeholder="Расскажите о вашем проекте" rows="4"></textarea>
-                <button type="submit" class="form-submit">Отправить заявку</button>
+                <textarea placeholder="Расскажите о вашем проекте" rows="3"></textarea>
+                <button type="submit">Начать волшебство</button>
             </form>
+            <div class="cta-contacts">
+                <a href="tel:+79691233300" class="cta-contact">
+                    <span>Телефон</span>
+                    <strong>+7 969 123-33-00</strong>
+                </a>
+                <div class="cta-contact">
+                    <span>Сайт</span>
+                    <strong>fotolend.ru</strong>
+                </div>
+                <div class="cta-contact">
+                    <span>Регион</span>
+                    <strong>Москва и МО</strong>
+                </div>
+            </div>
         </div>
     </section>
 
     <footer class="footer">
-        <div class="footer-container">
+        <div class="footer-wrap">
             <div class="footer-brand">
                 <div class="footer-logo">ФОТО ЛЭНД</div>
-                <p>Профессиональная детская фотостудия</p>
+                <p>Парк детских воспоминаний<br>Открыт с 2014 года</p>
             </div>
-            <div class="footer-copy">
-                <p>&copy; 2024 ФОТО ЛЭНД</p>
+            <div class="footer-info">
+                <p>&copy; 2024 ФОТО ЛЭНД. Все права защищены.</p>
             </div>
         </div>
     </footer>
 
     <script>
-        // Mobile menu
-        const toggle = document.querySelector('.nav-toggle');
-        const links = document.querySelector('.nav-links');
+        const toggle = document.querySelector('.mobile-toggle');
+        const menu = document.querySelector('.nav-menu');
         
         toggle.addEventListener('click', () => {
             toggle.classList.toggle('active');
-            links.classList.toggle('active');
+            menu.classList.toggle('active');
         });
 
-        // Smooth scroll
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
                 e.preventDefault();
                 const target = document.querySelector(this.getAttribute('href'));
                 if (target) {
                     target.scrollIntoView({ behavior: 'smooth' });
-                    links.classList.remove('active');
+                    menu.classList.remove('active');
                     toggle.classList.remove('active');
                 }
             });
         });
 
-        // Scroll effects
-        const nav = document.querySelector('.nav');
-        let lastScroll = 0;
-
         window.addEventListener('scroll', () => {
-            const currentScroll = window.pageYOffset;
-            
-            if (currentScroll > 100) {
+            const nav = document.querySelector('.nav');
+            if (window.scrollY > 100) {
                 nav.classList.add('scrolled');
             } else {
                 nav.classList.remove('scrolled');
             }
-
-            lastScroll = currentScroll;
         });
 
-        // Portfolio hover effects
-        const portfolioItems = document.querySelectorAll('.portfolio-item');
-        portfolioItems.forEach(item => {
+        // Parallax stars
+        window.addEventListener('scroll', () => {
+            const stars = document.querySelector('.stars');
+            const scroll = window.pageYOffset;
+            stars.style.transform = `translateY(${scroll * 0.5}px)`;
+        });
+
+        // Gallery hover effect
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        galleryItems.forEach(item => {
             item.addEventListener('mouseenter', function() {
-                portfolioItems.forEach(other => {
-                    if (other !== this) {
-                        other.style.opacity = '0.5';
-                    }
+                galleryItems.forEach(other => {
+                    if (other !== this) other.style.opacity = '0.6';
                 });
             });
-            
             item.addEventListener('mouseleave', function() {
-                portfolioItems.forEach(other => {
+                galleryItems.forEach(other => {
                     other.style.opacity = '1';
                 });
             });
