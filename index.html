@@ -3,66 +3,52 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ФОТО ЛЭНД - Детская фотостудия в Москве</title>
+    <title>ФОТО ЛЭНД — Профессиональная детская фотостудия</title>
+    <meta name="description" content="Выпускные альбомы и сюжетные фотосессии для школ и детских садов. 10+ лет опыта. Москва и МО.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Baloo+2:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="stars"></div>
-    <div class="stars2"></div>
-    
-    <header>
+    <header class="header">
         <div class="container">
-            <div class="logo">
-                <h1>ФОТО ЛЭНД</h1>
-                <p class="tagline">Волшебство детских моментов</p>
-            </div>
-            <nav>
-                <a href="#about">О нас</a>
+            <a href="/" class="logo">ФОТО ЛЭНД</a>
+            <nav class="nav">
                 <a href="#services">Услуги</a>
                 <a href="#portfolio">Портфолио</a>
-                <a href="#prices">Цены</a>
+                <a href="#about">О нас</a>
                 <a href="#contacts">Контакты</a>
             </nav>
+            <a href="tel:+79691233300" class="header-phone">+7 969 123-33-00</a>
+            <button class="mobile-menu-toggle" aria-label="Меню">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
         </div>
     </header>
 
     <section class="hero">
         <div class="container">
             <div class="hero-content">
-                <h2 class="magic-text">Создаём сказочные воспоминания</h2>
-                <p class="hero-subtitle">Профессиональная фотосъёмка для детских садов и школ</p>
+                <h1 class="hero-title">Создаём воспоминания, которые останутся навсегда</h1>
+                <p class="hero-subtitle">Профессиональная фотосъёмка для детских садов и школ Москвы</p>
                 <div class="hero-stats">
-                    <div class="stat-item">
+                    <div class="stat">
                         <span class="stat-number">10+</span>
                         <span class="stat-label">лет опыта</span>
                     </div>
-                    <div class="stat-item">
+                    <div class="stat">
                         <span class="stat-number">15</span>
                         <span class="stat-label">школ</span>
                     </div>
-                    <div class="stat-item">
+                    <div class="stat">
                         <span class="stat-number">30+</span>
                         <span class="stat-label">детских садов</span>
                     </div>
                 </div>
-                <a href="#contacts" class="cta-button">Заказать съёмку</a>
-            </div>
-        </div>
-    </section>
-
-    <section id="about" class="about">
-        <div class="container">
-            <h2 class="section-title">О нашей студии</h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <p>🎨 <strong>ФОТО ЛЭНД</strong> — это место, где детские мечты превращаются в яркие фотографии!</p>
-                    <p>Более 10 лет мы дарим семьям незабываемые воспоминания, создавая волшебные фотоальбомы и сюжетные съёмки для детей.</p>
-                    <p>✨ Работаем на постоянной основе с <strong>15 школами</strong> и более чем <strong>30 детскими садами</strong> Москвы и Московской области.</p>
-                    <p>🎭 Тематические фотосессии к любому празднику: Новый год, 1 сентября, 9 мая, День Победы и многое другое!</p>
-                </div>
+                <a href="#contacts" class="btn btn-primary">Заказать съёмку</a>
             </div>
         </div>
     </section>
@@ -72,34 +58,64 @@
             <h2 class="section-title">Наши услуги</h2>
             <div class="services-grid">
                 <div class="service-card">
-                    <div class="service-icon">🎓</div>
-                    <h3>Для детского сада</h3>
-                    <ul>
-                        <li>Выпускной альбом</li>
-                        <li>Сюжетные фото</li>
-                        <li>Тематические фотосессии</li>
+                    <div class="service-header">
+                        <h3>Детский сад</h3>
+                    </div>
+                    <ul class="service-list">
+                        <li>Выпускные альбомы</li>
+                        <li>Сюжетные фотосессии</li>
+                        <li>Тематические съёмки к праздникам</li>
                     </ul>
+                    <div class="service-price">
+                        <span class="price-label">от</span>
+                        <span class="price-value">1 500</span>
+                        <span class="price-currency">₽</span>
+                    </div>
                 </div>
+
+                <div class="service-card featured">
+                    <div class="service-badge">Популярное</div>
+                    <div class="service-header">
+                        <h3>Выпускные альбомы</h3>
+                    </div>
+                    <ul class="service-list">
+                        <li>Начальная школа (1-4 класс)</li>
+                        <li>Средняя школа (9 класс)</li>
+                        <li>Старшая школа (11 класс)</li>
+                        <li>Индивидуальный дизайн</li>
+                    </ul>
+                    <div class="service-price">
+                        <span class="price-label">от</span>
+                        <span class="price-value">6 500</span>
+                        <span class="price-currency">₽</span>
+                    </div>
+                </div>
+
                 <div class="service-card">
-                    <div class="service-icon">📚</div>
-                    <h3>Для школы</h3>
-                    <ul>
-                        <li>Сюжетные фото</li>
-                        <li>Выпускной альбом 4 класс</li>
-                        <li>Выпускной фотоальбом 1-4 класс</li>
-                        <li>Выпускной фотоальбом 9 класс</li>
-                        <li>Выпускной фотоальбом 11 класс</li>
+                    <div class="service-header">
+                        <h3>Сюжетные фото</h3>
+                    </div>
+                    <ul class="service-list">
+                        <li>1 сентября</li>
+                        <li>Новый год</li>
+                        <li>9 мая</li>
+                        <li>Другие праздники</li>
                     </ul>
+                    <div class="service-price">
+                        <span class="price-label">от</span>
+                        <span class="price-value">1 500</span>
+                        <span class="price-currency">₽</span>
+                    </div>
                 </div>
-                <div class="service-card highlight">
-                    <div class="service-icon">✨</div>
-                    <h3>В стоимость входит</h3>
-                    <ul>
-                        <li>Профессиональная обработка фото</li>
-                        <li>Печать альбома</li>
-                        <li>Фото в электронном виде</li>
-                        <li>Обработка с помощью ИИ (по сюжету)</li>
-                    </ul>
+            </div>
+
+            <div class="service-includes">
+                <h4>В стоимость включено</h4>
+                <div class="includes-grid">
+                    <div class="include-item">Профессиональная обработка</div>
+                    <div class="include-item">Печать высокого качества</div>
+                    <div class="include-item">Файлы в электронном виде</div>
+                    <div class="include-item">Обработка с помощью ИИ</div>
                 </div>
             </div>
         </div>
@@ -107,92 +123,65 @@
 
     <section id="portfolio" class="portfolio">
         <div class="container">
-            <h2 class="section-title">Наши работы</h2>
-            <p class="portfolio-subtitle">Примеры наших волшебных фотосессий</p>
+            <h2 class="section-title">Портфолио</h2>
+            <p class="section-subtitle">Примеры наших работ</p>
+            
             <div class="portfolio-grid">
                 <div class="portfolio-item">
-                    <div class="portfolio-placeholder">
-                        <span class="portfolio-icon">🎈</span>
-                        <p>Выпускной<br>в детском саду</p>
+                    <div class="portfolio-image-placeholder">
+                        <span>Выпускной в детском саду</span>
                     </div>
                 </div>
                 <div class="portfolio-item">
-                    <div class="portfolio-placeholder">
-                        <span class="portfolio-icon">🎄</span>
-                        <p>Новогодняя<br>фотосессия</p>
+                    <div class="portfolio-image-placeholder">
+                        <span>Новогодняя съёмка</span>
                     </div>
                 </div>
                 <div class="portfolio-item">
-                    <div class="portfolio-placeholder">
-                        <span class="portfolio-icon">📖</span>
-                        <p>Выпускной<br>альбом 4 класс</p>
+                    <div class="portfolio-image-placeholder">
+                        <span>Выпускной 4 класс</span>
                     </div>
                 </div>
                 <div class="portfolio-item">
-                    <div class="portfolio-placeholder">
-                        <span class="portfolio-icon">🎓</span>
-                        <p>Выпускной<br>11 класс</p>
+                    <div class="portfolio-image-placeholder">
+                        <span>Выпускной 11 класс</span>
                     </div>
                 </div>
                 <div class="portfolio-item">
-                    <div class="portfolio-placeholder">
-                        <span class="portfolio-icon">🌟</span>
-                        <p>1 сентября</p>
+                    <div class="portfolio-image-placeholder">
+                        <span>1 сентября</span>
                     </div>
                 </div>
                 <div class="portfolio-item">
-                    <div class="portfolio-placeholder">
-                        <span class="portfolio-icon">🎭</span>
-                        <p>Сюжетные<br>фотосессии</p>
+                    <div class="portfolio-image-placeholder">
+                        <span>Сюжетная фотосессия</span>
                     </div>
                 </div>
             </div>
-            <p class="portfolio-note">💡 Вы можете прислать свои фотографии работ — мы добавим их в галерею</p>
         </div>
     </section>
 
-    <section id="prices" class="prices">
+    <section id="about" class="about">
         <div class="container">
-            <h2 class="section-title">Цены</h2>
-            <div class="price-cards">
-                <div class="price-card">
-                    <div class="price-header">
-                        <h3>Выпускные альбомы</h3>
-                    </div>
-                    <div class="price-body">
-                        <div class="price-amount">
-                            <span class="currency">от</span>
-                            <span class="number">6 500</span>
-                            <span class="currency">₽</span>
-                        </div>
-                        <p class="price-unit">за штуку</p>
-                        <ul class="price-features">
-                            <li>✓ Профессиональная съёмка</li>
-                            <li>✓ Обработка всех фото</li>
-                            <li>✓ Печать альбома</li>
-                            <li>✓ Электронная версия</li>
-                            <li>✓ Обработка с помощью ИИ</li>
-                        </ul>
-                    </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>О нашей студии</h2>
+                    <p>ФОТО ЛЭНД — профессиональная студия детской фотографии с опытом работы более 10 лет.</p>
+                    <p>Мы сотрудничаем на постоянной основе с 15 школами и более чем 30 детскими садами Москвы и Московской области.</p>
+                    <p>Наша команда — это опытные фотографы, которые знают, как работать с детьми и создавать атмосферу, в которой каждый ребёнок чувствует себя комфортно.</p>
                 </div>
-                <div class="price-card">
-                    <div class="price-header">
-                        <h3>Сюжетные фото</h3>
+                <div class="about-features">
+                    <div class="feature">
+                        <div class="feature-number">10+</div>
+                        <div class="feature-text">лет опыта работы с детьми</div>
                     </div>
-                    <div class="price-body">
-                        <div class="price-amount">
-                            <span class="currency">от</span>
-                            <span class="number">1 500</span>
-                            <span class="currency">₽</span>
-                        </div>
-                        <p class="price-unit">за штуку</p>
-                        <ul class="price-features">
-                            <li>✓ Тематическая фотосессия</li>
-                            <li>✓ Обработка фото</li>
-                            <li>✓ Печать фотографии</li>
-                            <li>✓ Файл в электронном виде</li>
-                            <li>✓ Креативная обработка</li>
-                        </ul>
+                    <div class="feature">
+                        <div class="feature-number">45+</div>
+                        <div class="feature-text">образовательных учреждений</div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-number">1000+</div>
+                        <div class="feature-text">счастливых выпускников</div>
                     </div>
                 </div>
             </div>
@@ -201,45 +190,96 @@
 
     <section id="contacts" class="contacts">
         <div class="container">
-            <h2 class="section-title">Контакты</h2>
             <div class="contacts-content">
-                <div class="contact-info">
-                    <div class="contact-item">
-                        <span class="contact-icon">📱</span>
-                        <div>
-                            <h4>Телефон</h4>
-                            <a href="tel:+79691233300">+7 969 123-33-00</a>
+                <div class="contacts-info">
+                    <h2>Свяжитесь с нами</h2>
+                    <p>Оставьте заявку, и мы свяжемся с вами в течение дня</p>
+                    
+                    <div class="contact-items">
+                        <a href="tel:+79691233300" class="contact-item">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>+7 969 123-33-00</span>
+                        </a>
+                        
+                        <div class="contact-item">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                                <path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" stroke="currentColor" stroke-width="2"/>
+                                <path d="M2 12h20" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            <span>fotolend.ru</span>
                         </div>
-                    </div>
-                    <div class="contact-item">
-                        <span class="contact-icon">🌐</span>
-                        <div>
-                            <h4>Сайт</h4>
-                            <a href="https://fotolend.ru">fotolend.ru</a>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <span class="contact-icon">📍</span>
-                        <div>
-                            <h4>География работы</h4>
-                            <p>Москва и Московская область</p>
+                        
+                        <div class="contact-item">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            <span>Москва и Московская область</span>
                         </div>
                     </div>
                 </div>
-                <div class="cta-box">
-                    <h3>Готовы создать волшебство?</h3>
-                    <p>Свяжитесь с нами для обсуждения вашей фотосессии</p>
-                    <a href="tel:+79691233300" class="cta-button">Позвонить сейчас</a>
-                </div>
+                
+                <form class="contact-form">
+                    <input type="text" placeholder="Ваше имя" required>
+                    <input type="tel" placeholder="Телефон" required>
+                    <input type="email" placeholder="E-mail">
+                    <textarea placeholder="Ваш вопрос" rows="4"></textarea>
+                    <button type="submit" class="btn btn-primary">Отправить заявку</button>
+                </form>
             </div>
         </div>
     </section>
 
-    <footer>
+    <footer class="footer">
         <div class="container">
-            <p>&copy; 2024 ФОТО ЛЭНД. Все права защищены.</p>
-            <p class="footer-tagline">✨ Создаём волшебные воспоминания с 2014 года ✨</p>
+            <div class="footer-content">
+                <div class="footer-logo">ФОТО ЛЭНД</div>
+                <div class="footer-text">
+                    Профессиональная детская фотостудия<br>
+                    Москва и Московская область
+                </div>
+                <div class="footer-phone">
+                    <a href="tel:+79691233300">+7 969 123-33-00</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ФОТО ЛЭНД. Все права защищены.</p>
+            </div>
         </div>
     </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu-toggle').addEventListener('click', function() {
+            document.querySelector('.nav').classList.toggle('active');
+            this.classList.toggle('active');
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    document.querySelector('.nav').classList.remove('active');
+                    document.querySelector('.mobile-menu-toggle').classList.remove('active');
+                }
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
 </body>
 </html>
