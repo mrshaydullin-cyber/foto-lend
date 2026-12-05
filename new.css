@@ -173,8 +173,8 @@ footer {
 
 .logo-mark {
     grid-row: span 2;
-    width: 58px;
-    height: 48px;
+    width: 62px;
+    height: 54px;
     overflow: visible;
 }
 
@@ -182,32 +182,33 @@ footer {
 .logo-mark circle {
     fill: none;
     stroke: var(--gold);
-    stroke-width: 2.5;
+    stroke-width: 2.2;
     stroke-linejoin: round;
 }
 
-.logo-mark .logo-lens {
+.logo-mark .castle-roof,
+.logo-mark .castle-flag,
+.logo-mark .castle-star {
     stroke: var(--gold-light);
-    stroke-width: 3;
 }
 
-.logo-mark .logo-glint,
-.logo-mark .logo-star {
+.logo-mark .castle-window {
+    fill: rgba(241, 210, 122, 0.18);
+    stroke: var(--gold-light);
+}
+
+.logo-mark .castle-star {
     fill: var(--gold-light);
     stroke: none;
 }
 
-.logo-mark .logo-tower {
-    stroke: var(--gold-light);
-}
-
 .logo-text {
-    font-family: 'Cinzel', 'Playfair Display', serif;
-    font-size: 26px;
-    font-weight: 900;
-    letter-spacing: 2px;
-    color: var(--gold);
-    line-height: 1.1;
+    font-family: 'Berkshire Swash', 'Cormorant Garamond', cursive;
+    font-size: 30px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    line-height: 1;
+    text-shadow: 0 0 18px rgba(212, 175, 55, 0.35);
 }
 
 .logo-subtitle {
