@@ -286,12 +286,43 @@
             }
         });
 
-        // Parallax stars
-        window.addEventListener('scroll', () => {
-            const stars = document.querySelector('.stars');
-            const scroll = window.pageYOffset;
-            stars.style.transform = `translateY(${scroll * 0.5}px)`;
-        });
+        // Fairy-tale stars
+        const sky = document.querySelector('.stars');
+        const rand = (min, max) => Math.random() * (max - min) + min;
+        const starCount = window.innerWidth < 768 ? 60 : 120;
+
+        for (let i = 0; i < starCount; i++) {
+            const star = document.createElement('span');
+            const kind = Math.random();
+            star.className = 'star';
+            star.style.left = rand(0, 100) + '%';
+            star.style.top = rand(0, 100) + '%';
+            star.style.setProperty('--dur', rand(2.5, 6).toFixed(1) + 's');
+            star.style.setProperty('--delay', rand(0, 6).toFixed(1) + 's');
+
+            if (kind < 0.12) {
+                star.classList.add('sparkle');
+                star.textContent = '✦';
+                star.style.fontSize = rand(10, 20).toFixed(0) + 'px';
+            } else {
+                const size = rand(1, 3).toFixed(1) + 'px';
+                star.style.width = size;
+                star.style.height = size;
+                if (kind < 0.35) star.classList.add('gold');
+            }
+            sky.appendChild(star);
+        }
+
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            setInterval(() => {
+                const shooting = document.createElement('span');
+                shooting.className = 'shooting-star';
+                shooting.style.left = rand(40, 100) + '%';
+                shooting.style.top = rand(0, 40) + '%';
+                sky.appendChild(shooting);
+                setTimeout(() => shooting.remove(), 1700);
+            }, 4500);
+        }
 
         // Gallery hover effect
         const galleryItems = document.querySelectorAll('.gallery-item');

@@ -1,12 +1,14 @@
 :root {
-    --navy: #0a1933;
-    --navy-medium: #1a2f5a;
-    --navy-light: #2d4472;
+    --navy: #040916;
+    --navy-medium: #0b1530;
+    --navy-light: #16244a;
+    --card: rgba(16, 26, 56, 0.72);
     --gold: #D4AF37;
     --gold-light: #E5C158;
     --white: #ffffff;
     --cream: #f9f7f4;
-    --text: #1a1a1a;
+    --text: #e6e9f2;
+    --muted: #a9b2cc;
 }
 
 * {
@@ -22,28 +24,106 @@ html {
 body {
     font-family: 'Lato', sans-serif;
     color: var(--text);
-    background: var(--navy);
+    background:
+        radial-gradient(ellipse at 20% 0%, rgba(70, 50, 140, 0.25), transparent 55%),
+        radial-gradient(ellipse at 85% 40%, rgba(30, 60, 140, 0.2), transparent 50%),
+        var(--navy);
+    background-attachment: fixed;
     overflow-x: hidden;
 }
 
-/* Animated stars background */
+section,
+footer {
+    position: relative;
+    z-index: 1;
+}
+
+/* Fairy-tale starry sky */
 .stars {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 200%;
+    inset: 0;
     pointer-events: none;
     z-index: 0;
-    background-image: 
-        radial-gradient(2px 2px at 20px 30px, var(--gold), transparent),
-        radial-gradient(2px 2px at 60px 70px, var(--gold-light), transparent),
+    overflow: hidden;
+    background-image:
+        radial-gradient(1px 1px at 20px 30px, var(--gold), transparent),
+        radial-gradient(1px 1px at 60px 70px, var(--gold-light), transparent),
         radial-gradient(1px 1px at 50px 50px, var(--white), transparent),
         radial-gradient(1px 1px at 130px 80px, var(--gold), transparent),
-        radial-gradient(2px 2px at 90px 10px, var(--white), transparent);
+        radial-gradient(1px 1px at 90px 10px, var(--white), transparent);
     background-size: 200px 200px;
     background-repeat: repeat;
-    opacity: 0.3;
+}
+
+.star {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--white);
+    box-shadow: 0 0 6px 1px rgba(255, 255, 255, 0.7);
+    animation: twinkle var(--dur, 4s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+}
+
+.star.gold {
+    background: var(--gold-light);
+    box-shadow: 0 0 8px 2px rgba(229, 193, 88, 0.7);
+}
+
+.star.sparkle {
+    background: none;
+    box-shadow: none;
+    border-radius: 0;
+    color: var(--gold-light);
+    line-height: 1;
+    text-shadow: 0 0 8px rgba(229, 193, 88, 0.9), 0 0 18px rgba(212, 175, 55, 0.6);
+    animation-name: sparkle;
+}
+
+.shooting-star {
+    position: absolute;
+    width: 140px;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.95), rgba(229, 193, 88, 0.5), transparent);
+    border-radius: 2px;
+    transform: rotate(-30deg);
+    transform-origin: left center;
+    opacity: 0;
+    animation: shoot 1.6s ease-out forwards;
+}
+
+.shooting-star::before {
+    content: '';
+    position: absolute;
+    left: -2px;
+    top: -2px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--white);
+    box-shadow: 0 0 10px 3px rgba(255, 255, 255, 0.8);
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(0.7); }
+    50% { opacity: 1; transform: scale(1.15); }
+}
+
+@keyframes sparkle {
+    0%, 100% { opacity: 0.15; transform: scale(0.5) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1.2) rotate(45deg); }
+}
+
+@keyframes shoot {
+    0% { opacity: 0; transform: rotate(-30deg) translateX(0); }
+    10% { opacity: 1; }
+    100% { opacity: 0; transform: rotate(-30deg) translateX(-600px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .star,
+    .shooting-star {
+        animation: none;
+    }
 }
 
 /* Navigation */
@@ -53,14 +133,14 @@ body {
     left: 0;
     right: 0;
     z-index: 1000;
-    background: rgba(10, 25, 51, 0.95);
+    background: rgba(4, 9, 22, 0.9);
     backdrop-filter: blur(20px);
     border-bottom: 1px solid rgba(212, 175, 55, 0.2);
     transition: all 0.3s ease;
 }
 
 .nav.scrolled {
-    background: rgba(10, 25, 51, 0.98);
+    background: rgba(4, 9, 22, 0.97);
     border-bottom-color: var(--gold);
 }
 
@@ -168,7 +248,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-medium) 50%, var(--navy) 100%);
+    background: radial-gradient(ellipse at 50% 30%, rgba(40, 50, 120, 0.35), transparent 70%);
     position: relative;
     padding: 140px 40px 80px;
     overflow: hidden;
@@ -308,13 +388,13 @@ body {
     font-size: clamp(36px, 5vw, 56px);
     font-weight: 700;
     line-height: 1.2;
-    color: var(--navy);
+    color: var(--white);
 }
 
 /* Worlds */
 .worlds {
     padding: 120px 40px;
-    background: var(--white);
+    background: transparent;
 }
 
 .worlds-grid {
@@ -326,14 +406,16 @@ body {
 }
 
 .world-card {
-    background: var(--cream);
+    background: var(--card);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    backdrop-filter: blur(6px);
     overflow: hidden;
     transition: all 0.4s ease;
 }
 
 .world-card:hover {
     transform: translateY(-8px);
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 30px rgba(212, 175, 55, 0.15);
 }
 
 .world-card-featured {
@@ -375,14 +457,14 @@ body {
     font-family: 'Cinzel', serif;
     font-size: 28px;
     font-weight: 700;
-    color: var(--navy);
+    color: var(--white);
     margin-bottom: 16px;
 }
 
 .world-content p {
     font-size: 15px;
     line-height: 1.7;
-    color: #666;
+    color: var(--muted);
     margin-bottom: 24px;
 }
 
@@ -392,14 +474,14 @@ body {
     gap: 12px;
     margin-bottom: 24px;
     padding-bottom: 24px;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
 }
 
 .price-from {
     font-size: 13px;
     text-transform: uppercase;
     letter-spacing: 1px;
-    color: #999;
+    color: var(--muted);
 }
 
 .price-value {
@@ -418,7 +500,7 @@ body {
     padding: 10px 0;
     padding-left: 28px;
     position: relative;
-    color: #666;
+    color: var(--muted);
 }
 
 .world-features li::before {
@@ -431,7 +513,7 @@ body {
 /* Gallery */
 .gallery {
     padding: 120px 40px;
-    background: var(--navy);
+    background: rgba(2, 5, 14, 0.55);
     color: var(--white);
 }
 
@@ -477,7 +559,7 @@ body {
 .gallery-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgba(10, 25, 51, 0.9), transparent 60%);
+    background: linear-gradient(to top, rgba(4, 9, 22, 0.92), transparent 60%);
     display: flex;
     align-items: flex-end;
     padding: 32px;
@@ -499,7 +581,7 @@ body {
 /* Experience */
 .experience {
     padding: 120px 40px;
-    background: var(--white);
+    background: transparent;
 }
 
 .experience-wrap {
@@ -516,7 +598,7 @@ body {
     font-size: clamp(36px, 4vw, 52px);
     font-weight: 700;
     line-height: 1.2;
-    color: var(--navy);
+    color: var(--white);
     margin-bottom: 32px;
 }
 
@@ -530,7 +612,7 @@ body {
 .experience-text p {
     font-size: 16px;
     line-height: 1.8;
-    color: #666;
+    color: var(--muted);
 }
 
 .experience-badges {
@@ -553,12 +635,14 @@ body {
     font-size: 13px;
     font-weight: 600;
     line-height: 1.4;
-    color: var(--navy);
+    color: var(--white);
 }
 
 .experience-metric {
     padding: 40px;
-    background: var(--navy);
+    background: var(--card);
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    backdrop-filter: blur(6px);
     color: var(--white);
     margin-bottom: 24px;
 }
@@ -580,7 +664,7 @@ body {
 /* CTA */
 .cta {
     padding: 120px 40px;
-    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-medium) 100%);
+    background: linear-gradient(135deg, rgba(4, 9, 22, 0.4) 0%, rgba(11, 21, 48, 0.7) 100%);
     color: var(--white);
 }
 
@@ -688,7 +772,7 @@ body {
 
 /* Footer */
 .footer {
-    background: var(--navy);
+    background: rgba(2, 5, 14, 0.85);
     color: var(--white);
     padding: 60px 40px;
     border-top: 1px solid rgba(212, 175, 55, 0.2);
