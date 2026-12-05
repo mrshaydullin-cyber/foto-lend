@@ -159,7 +159,7 @@ footer {
     padding: 14px 30px;
     display: flex;
     align-items: center;
-    gap: 30px;
+    gap: 8px;
 }
 
 .logo {
@@ -221,9 +221,10 @@ footer {
 .quick {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 6px;
-    flex: 1;
+    justify-content: flex-end;
+    gap: 3px;
+    flex: 0 1 auto;
+    margin-left: auto;
 }
 
 .quick-item {
@@ -325,17 +326,21 @@ footer {
 .chat-head strong,.chat-head small { display:block; }.chat-head strong { font-size:13px; }.chat-head small { color:#8492b0; font-size:10px; margin-top:3px; }
 .bubble { max-width:88%; padding:11px 13px; margin-top:14px; border-radius:14px; font-size:13px; line-height:1.45; }
 .bubble-in { background:#24385f; border-bottom-left-radius:4px; }.bubble-out { margin-left:auto; background:#725e28; border-bottom-right-radius:4px; color:#fff8df; }
-}
 
 .menu-toggle {
     display: flex;
-    flex-direction: column;
+    flex-direction: row-reverse;
     align-items: center;
-    gap: 5px;
-    background: none;
-    border: none;
+    gap: 8px;
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border: 0;
+    appearance: none;
+    -webkit-appearance: none;
     cursor: pointer;
-    padding: 8px;
+    padding: 8px 0 8px 10px;
+    flex: 0 0 auto;
 }
 
 .menu-toggle span {
@@ -351,6 +356,10 @@ footer {
     font-weight: 900;
     letter-spacing: 2px;
     color: var(--gold);
+}
+
+.menu-toggle:hover em {
+    color: var(--gold-light);
 }
 
 .menu-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
