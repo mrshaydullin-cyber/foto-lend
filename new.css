@@ -220,17 +220,15 @@ footer {
 
 .quick {
     display: flex;
+    align-items: center;
     gap: 6px;
 }
 
 .quick-item {
     display: flex;
-    flex-direction: column;
     align-items: center;
-    gap: 4px;
-    padding: 8px 14px;
+    padding: 10px 12px;
     font-size: 12px;
-    line-height: 1.25;
     text-align: center;
     text-decoration: none;
     border-radius: 12px;
@@ -241,30 +239,61 @@ footer {
     background: rgba(212, 175, 55, 0.12);
 }
 
-.quick-icon {
-    width: 30px;
-    height: 30px;
-    display: grid;
-    place-items: center;
-    border: 1px solid var(--gold);
-    border-radius: 50%;
-    color: var(--gold);
+.quick-phone {
+    padding: 10px 12px;
+    color: var(--gold-light);
+    font-size: 13px;
     font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
 }
 
-.quick-main {
-    background: linear-gradient(135deg, var(--gold-light), var(--gold));
-    color: var(--night);
-    font-weight: 900;
+.messenger-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    color: #fff;
+    font: 900 9px Arial, sans-serif;
+    text-decoration: none;
+    transition: transform .25s ease, box-shadow .25s ease;
 }
 
-.quick-main:hover {
-    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+.messenger-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 18px rgba(255,255,255,.25);
 }
 
-.quick-main .quick-icon {
-    border-color: var(--night);
-    color: var(--night);
+.max-link { background: #168de2; }
+.telegram-link { background: #2aabee; font-size: 0; }
+.telegram-link::before { content: '➤'; font-size: 16px; transform: translate(-1px, -1px) rotate(-12deg); }
+
+/* Reviews styled like messenger screenshots */
+.reviews-grid {
+    max-width: 1150px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.chat-shot {
+    min-height: 310px;
+    padding: 18px;
+    border: 1px solid rgba(212,175,55,.28);
+    border-radius: 18px;
+    background: linear-gradient(145deg, #17264a, #0a142d);
+    box-shadow: 0 16px 38px rgba(0,0,0,.35);
+}
+
+.chat-head { display:flex; align-items:center; gap:10px; padding-bottom:16px; border-bottom:1px solid rgba(255,255,255,.08); }
+.chat-avatar { width:34px; height:34px; display:grid; place-items:center; border-radius:50%; background:#d4af37; color:#10182d; font-weight:900; }
+.chat-avatar.blue { background:#57a7d9; }.chat-avatar.pink { background:#d98eab; }
+.chat-head strong,.chat-head small { display:block; }.chat-head strong { font-size:13px; }.chat-head small { color:#8492b0; font-size:10px; margin-top:3px; }
+.bubble { max-width:88%; padding:11px 13px; margin-top:14px; border-radius:14px; font-size:13px; line-height:1.45; }
+.bubble-in { background:#24385f; border-bottom-left-radius:4px; }.bubble-out { margin-left:auto; background:#725e28; border-bottom-right-radius:4px; color:#fff8df; }
 }
 
 .menu-toggle {
@@ -1017,9 +1046,9 @@ section {
 
 /* Responsive */
 @media (max-width: 1100px) {
-    .quick-item:not(.quick-main) {
-        display: none;
-    }
+    .quick { gap: 0; }
+    .quick-item { padding-left: 7px; padding-right: 7px; }
+    .quick-phone { display: none; }
 
     .steps,
     .point-list {
@@ -1063,9 +1092,12 @@ section {
     }
 
     .quick-item {
-        padding: 6px 10px;
+        padding: 6px 5px;
         font-size: 11px;
     }
+
+    .quick-item:nth-child(3) { display: none; }
+    .messenger-link { width: 30px; height: 30px; }
 
     .hero {
         padding: 16px 12px 0;
@@ -1106,6 +1138,7 @@ section {
     .point-list,
     .price-grid,
     .campaign-grid,
+    .reviews-grid,
     .menu {
         grid-template-columns: 1fr;
     }
