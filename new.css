@@ -230,7 +230,9 @@ footer {
     display: flex;
     align-items: center;
     padding: 10px 12px;
-    font-size: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .2px;
     text-align: center;
     text-decoration: none;
     border-radius: 12px;
@@ -1117,7 +1119,7 @@ section {
 
     .quick-item {
         padding: 6px 5px;
-        font-size: 11px;
+        font-size: 13px;
     }
 
     .messenger-link { width: 30px; height: 30px; }
