@@ -423,6 +423,39 @@
             grid.appendChild(img);
         }
 
+        // Keep heads inside cropped photos: [left, top, right, bottom] of the heads, 0..1
+        const heads = {"fl-01":[0.06,0,0.938,0.852],"fl-02":[0.125,0,0.992,0.868],"fl-03":[0.265,0.013,0.962,0.392],"fl-04":[0.637,0,0.96,0.754],"fl-05":[0.079,0.03,0.923,0.862],"fl-06":[0.305,0,0.745,0.353],"fl-07":[0.561,0.001,0.685,0.255],"fl-08":[0.113,0.056,0.898,0.918],"fl-09":[0.475,0.386,0.855,0.714],"fl-10":[0.325,0,0.928,0.557],"fl-11":[0.139,0.013,0.974,0.715],"fl-12":[0.495,0.034,0.8,0.593],"fl-13":[0.068,0.134,0.987,0.431],"fl-14":[0,0.056,0.638,0.33],"fl-15":[0.215,0.149,0.736,0.426],"fl-16":[0.136,0,0.89,0.949],"fl-17":[0.393,0,0.617,0.526],"fl-18":[0.723,0.029,0.867,0.291],"fl-19":[0.072,0.111,0.628,0.716],"fl-20":[0.069,0.238,0.946,0.675],"fl-21":[0.056,0.054,0.954,0.875],"fl-22":[0.35,0,0.699,0.556],"fl-23":[0.388,0.177,0.594,0.366],"fl-24":[0.07,0,1,0.609],"fl-25":[0.322,0.178,0.665,0.549],"fl-26":[0.158,0,0.938,0.788],"fl-27":[0.132,0.013,0.895,0.553]};
+
+        function axisOffset(start, end, full, view, keepStart) {
+            const overflow = full - view;
+            if (overflow <= 0) return 50;
+            const a = start * full;
+            const b = end * full;
+            let shift = b - a > view && keepStart ? a : (a + b) / 2 - view / 2;
+            shift = Math.min(Math.max(shift, 0), overflow);
+            return shift / overflow * 100;
+        }
+
+        function focusHeads(img) {
+            const key = (img.getAttribute('src').match(/fl-\d+/) || [])[0];
+            const box = heads[key];
+            if (!box || !img.naturalWidth || !img.clientWidth) return;
+            const scale = Math.max(img.clientWidth / img.naturalWidth, img.clientHeight / img.naturalHeight);
+            const w = img.naturalWidth * scale;
+            const h = img.naturalHeight * scale;
+            const x = axisOffset(box[0], box[2], w, img.clientWidth, false);
+            const y = axisOffset(box[1], box[3], h, img.clientHeight, true);
+            img.style.objectPosition = x.toFixed(1) + '% ' + y.toFixed(1) + '%';
+        }
+
+        const cropped = document.querySelectorAll('.slide img, .lead-img img, .shoot-card img, .point-list img, .price-card img, .campaign-card img');
+        const resizeWatch = new ResizeObserver(entries => entries.forEach(e => focusHeads(e.target)));
+        cropped.forEach(img => {
+            if (img.complete) focusHeads(img);
+            img.addEventListener('load', () => focusHeads(img));
+            resizeWatch.observe(img);
+        });
+
         // Lightbox
         const box = document.querySelector('.lightbox');
         const boxImg = box.querySelector('img');
