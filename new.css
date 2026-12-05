@@ -328,10 +328,8 @@ footer {
 .bubble-in { background:#24385f; border-bottom-left-radius:4px; }.bubble-out { margin-left:auto; background:#725e28; border-bottom-right-radius:4px; color:#fff8df; }
 
 .menu-toggle {
-    display: flex;
-    flex-direction: row-reverse;
+    display: block;
     align-items: center;
-    gap: 8px;
     background: transparent !important;
     background-color: transparent !important;
     background-image: none !important;
@@ -339,32 +337,25 @@ footer {
     appearance: none;
     -webkit-appearance: none;
     cursor: pointer;
-    padding: 8px 0 8px 10px;
+    padding: 10px 0 10px 12px;
     flex: 0 0 auto;
 }
 
 .menu-toggle span {
-    width: 28px;
-    height: 2px;
-    background: var(--gold);
-    transition: transform 0.3s ease, opacity 0.3s ease;
+    display: none;
 }
 
 .menu-toggle em {
     font-style: normal;
-    font-size: 10px;
-    font-weight: 900;
-    letter-spacing: 2px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .2px;
     color: var(--gold);
 }
 
 .menu-toggle:hover em {
     color: var(--gold-light);
 }
-
-.menu-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-.menu-toggle.open span:nth-child(2) { opacity: 0; }
-.menu-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
 .menu {
     display: none;
@@ -1137,6 +1128,8 @@ section {
     }
 
     .messenger-link { width: 30px; height: 30px; }
+    .menu-toggle { padding-left: 7px; }
+    .menu-toggle em { font-size: 13px; }
 
     .hero {
         padding: 16px 12px 0;
