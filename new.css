@@ -168,7 +168,7 @@ footer {
     column-gap: 10px;
     align-items: center;
     text-decoration: none;
-    margin-right: auto;
+    margin-right: 28px;
 }
 
 .logo-mark {
@@ -221,7 +221,9 @@ footer {
 .quick {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 6px;
+    flex: 1;
 }
 
 .quick-item {
@@ -256,19 +258,41 @@ footer {
     height: 34px;
     border-radius: 50%;
     color: #fff;
-    font: 900 9px Arial, sans-serif;
     text-decoration: none;
     transition: transform .25s ease, box-shadow .25s ease;
 }
+
+.messenger-link svg {
+    width: 21px;
+    height: 21px;
+    fill: currentColor;
+}
+
+.messenger-link svg path {
+    stroke: none;
+}
+
+.messenger-link svg .max-letter,
+.messenger-link svg .plane-line,
+.messenger-link svg .wa-phone {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.max-link svg .max-letter { stroke: #168de2; }
+.max-link { color: #fff; background: #fff; }
+.max-link svg { background: #168de2; border-radius: 50%; padding: 2px; }
 
 .messenger-link:hover {
     transform: translateY(-2px);
     box-shadow: 0 5px 18px rgba(255,255,255,.25);
 }
 
-.max-link { background: #168de2; }
-.telegram-link { background: #2aabee; font-size: 0; }
-.telegram-link::before { content: '➤'; font-size: 16px; transform: translate(-1px, -1px) rotate(-12deg); }
+.telegram-link { background: #2aabee; }
+.whatsapp-link { background: #25d366; }
 
 /* Reviews styled like messenger screenshots */
 .reviews-grid {
@@ -1096,7 +1120,6 @@ section {
         font-size: 11px;
     }
 
-    .quick-item:nth-child(3) { display: none; }
     .messenger-link { width: 30px; height: 30px; }
 
     .hero {
