@@ -171,11 +171,34 @@ footer {
     margin-right: auto;
 }
 
-.logo-crown {
+.logo-mark {
     grid-row: span 2;
-    font-size: 34px;
-    color: var(--gold);
-    text-shadow: 0 0 18px rgba(212, 175, 55, 0.6);
+    width: 58px;
+    height: 48px;
+    overflow: visible;
+}
+
+.logo-mark path,
+.logo-mark circle {
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+}
+
+.logo-mark .logo-lens {
+    stroke: var(--gold-light);
+    stroke-width: 3;
+}
+
+.logo-mark .logo-glint,
+.logo-mark .logo-star {
+    fill: var(--gold-light);
+    stroke: none;
+}
+
+.logo-mark .logo-tower {
+    stroke: var(--gold-light);
 }
 
 .logo-text {
