@@ -627,6 +627,24 @@ section {
     margin-bottom: 30px;
 }
 
+.lead-kicker {
+    margin-bottom: 14px;
+    font-family: 'Lato', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+
+.lead-text .lead-services {
+    font-family: 'Lato', sans-serif;
+    font-style: normal;
+    font-size: 16px;
+    color: var(--muted);
+}
+
 .lead-text p {
     font-family: 'Cormorant Garamond', serif;
     font-style: italic;

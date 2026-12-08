@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /new.html
+Disallow: /logo-options.html
+Disallow: /logo-concepts-10.html
+Disallow: /presentation.html
+
+Sitemap: https://fotolend.ru/sitemap.xml
