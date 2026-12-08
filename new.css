@@ -1008,6 +1008,24 @@ section {
     border-color: var(--gold);
 }
 
+.booking-form .botcheck {
+    display: none;
+}
+
+.booking-form .btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.form-status {
+    min-height: 1.4em;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.form-status.ok { color: var(--gold-light); }
+.form-status.error { color: #ff9a9a; }
+
 .booking-form ::placeholder {
     color: rgba(255, 255, 255, 0.45);
 }

@@ -349,6 +349,7 @@
                 <h2>Онлайн-запись</h2>
                 <p>Оставьте заявку, и мы свяжемся с вами в течение дня</p>
                 <form class="booking-form">
+                    <input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
                     <input type="text" name="name" placeholder="Ваше имя" required>
                     <input type="tel" name="phone" placeholder="Телефон" required>
                     <select name="type">
@@ -359,6 +360,7 @@
                     </select>
                     <textarea name="message" rows="3" placeholder="Сад или школа, примерная дата, пожелания"></textarea>
                     <button type="submit" class="btn">Начать волшебство</button>
+                    <p class="form-status" role="status" aria-live="polite"></p>
                 </form>
             </div>
         </section>
@@ -495,15 +497,41 @@
         });
 
         // Form
-        document.querySelector('.booking-form').addEventListener('submit', e => {
+        const WEB3FORMS_KEY = '7daea00c-0b28-4961-a2c0-69b8dba3f499';
+        document.querySelector('.booking-form').addEventListener('submit', async e => {
             e.preventDefault();
             const f = e.target;
-            const text = 'Заявка с сайта ФОТО ЛЭНД%0A' +
-                'Имя: ' + encodeURIComponent(f.name.value) + '%0A' +
-                'Телефон: ' + encodeURIComponent(f.phone.value) + '%0A' +
-                'Съёмка: ' + encodeURIComponent(f.type.value) + '%0A' +
-                encodeURIComponent(f.message.value);
-            window.location.href = 'mailto:?subject=' + encodeURIComponent('Заявка ФОТО ЛЭНД') + '&body=' + text;
+            const status = f.querySelector('.form-status');
+            const button = f.querySelector('button[type="submit"]');
+            if (f.botcheck.checked) return;
+            button.disabled = true;
+            status.className = 'form-status';
+            status.textContent = 'Отправляем заявку…';
+            try {
+                const res = await fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                    body: JSON.stringify({
+                        access_key: WEB3FORMS_KEY,
+                        subject: 'ЗАПИСЬ ФОТО ЛЭНД',
+                        from_name: 'Сайт ФОТО ЛЭНД',
+                        'Имя': f.name.value.trim(),
+                        'Телефон': f.phone.value.trim(),
+                        'Съёмка': f.type.value,
+                        'Комментарий': f.message.value.trim() || '—'
+                    })
+                });
+                const data = await res.json();
+                if (!data.success) throw new Error(data.message);
+                f.reset();
+                status.classList.add('ok');
+                status.textContent = 'Спасибо! Заявка отправлена, мы свяжемся с вами в течение дня.';
+            } catch (err) {
+                status.classList.add('error');
+                status.textContent = 'Не удалось отправить заявку. Позвоните нам: +7 969 123-33-00.';
+            } finally {
+                button.disabled = false;
+            }
         });
 
         // Fairy-tale stars
