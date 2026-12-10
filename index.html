@@ -43,8 +43,18 @@
         ym(114964223, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
     </script>
     <!-- /Yandex.Metrika counter -->
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-K2VBBQZ3');</script>
+    <!-- End Google Tag Manager -->
 </head>
 <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K2VBBQZ3" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
     <noscript><div><img src="https://mc.yandex.ru/watch/114964223" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
     <div class="stars"></div>
 
@@ -439,7 +449,10 @@
         const rand = (min, max) => Math.random() * (max - min) + min;
 
         // Yandex.Metrika goals
-        const goal = name => { if (typeof ym === 'function') ym(114964223, 'reachGoal', name); };
+        const goal = name => {
+            if (typeof ym === 'function') ym(114964223, 'reachGoal', name);
+            (window.dataLayer = window.dataLayer || []).push({ event: name });
+        };
         const goalLinks = [
             ['a[href^="tel:"]', 'phone_click'],
             ['.max-link', 'max_click'],
