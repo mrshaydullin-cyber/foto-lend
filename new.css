@@ -1035,6 +1035,29 @@ section {
     cursor: wait;
 }
 
+.consent {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    text-align: left;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.consent input {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    margin-top: 1px;
+    accent-color: var(--gold);
+}
+
+.consent a {
+    color: var(--gold-light);
+}
+
 .form-status {
     min-height: 1.4em;
     font-size: 14px;
